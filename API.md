@@ -1,4 +1,4 @@
-##API##
+#API#
 The API can be used for tool development and automation.  
 
 ##API Authentication##

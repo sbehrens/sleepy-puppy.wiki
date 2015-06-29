@@ -79,5 +79,3 @@ There are two ways to create an admin account. The first is via command line:
 The second is via the Admin page (once you are authenticated):
 
 ![new admin](http://i.snag.gy/t7cvX.jpg)
-
-##Users

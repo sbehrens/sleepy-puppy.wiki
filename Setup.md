@@ -46,7 +46,7 @@ Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and l
 
 Take a look at FILLLMEIN for instructions on how to try it out!
 
-#Production Setup#
+##Production Setup#
 The following optional steps can be performed to configure Sleepy Puppy for a more production deployment.
 
 The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.  

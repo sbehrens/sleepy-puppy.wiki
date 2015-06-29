@@ -72,6 +72,7 @@ Here is an example to retrieve a specific payload using curl:
 
 ```bash
 curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/payloads/1
+```
 
 Here is an example JSON body you can send to generate a new payload:
 

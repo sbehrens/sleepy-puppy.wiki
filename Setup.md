@@ -133,6 +133,55 @@ Restart nginx:
 `sudo service nginx restart`
 
 ###Validate Setup
-Visit https://YOUR_IP_ADDRESS:443 and confirm you can log in.
+Visit https://127.0.0.1:443 and confirm you can log in.
 
+##Production Startup
 
+If you reboot, nginx won't know how to start gunicorn.  Try [Supervisor](http://www.supervisor.io):
+
+    sudo pip install supervisor
+
+Here is an example configuration file (supervisord.conf).  Make sure your change the user directive to a lower privileged user:
+
+```python
+[unix_http_server]
+file=/tmp/supervisor.sock
+chmod=0700
+
+[supervisord]
+logfile = /var/log/supervisord.log
+logfile_maxbytes = 50MB
+logfile_backups=10
+loglevel = info
+pidfile = /tmp/supervisord.pid
+nodaemon = False
+minfds = 1024
+minprocs = 200
+umask = 022
+identifier = supervisor
+directory = /tmp
+nocleanup = true
+childlogdir = /tmp
+[program:sleepypuppy]
+command = gunicorn sleepypuppy:app
+directory = /PATH_TO_SLEEPY-PUPPY
+user = root
+```
+
+You can start supervisor and use the configuration file included with Sleepy-Puppy (after modifying command paths and users):
+
+sudo -s
+cd /path/to/sleepy-puppy
+source sleepyenv/bin/activate
+cd /path/to/sleepy-puppy/supervisor
+supervisord -c supervisord.ini
+
+If something is not starting correctly, you can view the Supervisor log file located at `/var/log/supervisord.log`.
+
+You can double check everything is working by visiting:
+
+https://yourhost.com
+
+If you are presented with a login page, you are set!
+
+Now that your production environment is setup you can create your first payload.

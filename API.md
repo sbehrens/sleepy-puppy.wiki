@@ -6,7 +6,9 @@ After creating an admin account, navigate to the Admin model in the Sleepy Puppy
 
 ![Token](http://i.snag.gy/vpLj9.jpg "Token")
 
-You *MUST* send the token as a header in each request.  Here is an example for creating a new Assessment:
+You *MUST* send the token as a header in each request.  
+
+Here is an example for creating a new Assessment:
 
     POST /api/assessments HTTP/1.1
     Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12
@@ -16,7 +18,11 @@ You *MUST* send the token as a header in each request.  Here is an example for c
 
     {"name": "stuff.netflix.com"}
     
-    
+As curl command:
+
+```bash
+curl -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X POST -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/assessments
+```
 ###Assessment API###
 
 **API Calls**
@@ -86,7 +92,7 @@ You *MUST* send the token as a header in each request.  Here is an example for c
         "method": "GET", 
         "notes": "", 
         "parameter": "UID", 
-        "payload": "<script src=\"//127.0.0.1:8081/x?u=None\"></script>",
+        "payload": "<script src=\"//127.0.0.1:443/x?u=None\"></script>",
         "url": "http://www.foo.com/what.php?UID=2343"
     }
 

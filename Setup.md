@@ -50,6 +50,7 @@ The following optional steps can be performed to configure Sleepy Puppy for a mo
 The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.  
 
 ## SSL Certificates
+We use the CDN notation when generating blind xss payloads (// vs http://) to save space. CDN notation resolves to the current scheme, so if you are injecting into a page hosted over ssl, the callbacks will have to be on a web server that supports ssl.
 
 For this guide, we will use a self-signed SSL certificate. 
 
@@ -72,7 +73,63 @@ Sketchy uses Gunicorn to serve up content on its internal 127.0.0.1 address. Ngi
 ### Install Nginx
 
 on ubuntu:
-`sudo apt-get install nginx`
 
+`sudo apt-get install nginx`
 on osx:
+
 `brew install nginx`
+
+### Create Log Files
+
+```bash
+sudo mkdir -p /var/log/nginx/
+sudo touch /var/log/nginx/access.log
+sudo touch /var/log/nginx/error.log
+```
+
+### sleepy-puppy.conf
+
+You will need to modify the following directive to the path where you have pulled Sleepy Puppy in the example sleepy-puppy.conf file below:
+
+`root /apps/sleepy-puppy;`
+
+Next you can save the config file below to:
+
+`/etc/nginx/sites-available/sketchy.conf`
+```Nginx
+    server {
+        listen      0.0.0.0:443 ssl;
+        ssl_certificate /etc/ssl/certs/server.crt;
+        ssl_certificate_key /etc/ssl/private/server.key;
+        access_log  /var/log/nginx/access.log;
+        error_log   /var/log/nginx/error.log;
+
+        root /apps/sleepy-puppy;
+
+        location / {
+            proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy_redirect off;
+            proxy_pass http://127.0.0.1:8000;
+            proxy_connect_timeout 30;
+            proxy_read_timeout 40;
+        }
+    }
+```
+
+Symlink the sites-available file to the sites-enabled folder:
+
+`sudo ln -s /etc/nginx/sites-available/sleepy-puppy.conf /etc/nginx/sites-enabled/sleepy-puppy.conf`
+
+Delete the default configuration:
+
+`sudo rm /etc/nginx/sites-enabled/default`
+
+Restart nginx:
+
+`sudo service nginx restart`
+
+###Validate Setup
+Visit https://YOUR_IP_ADDRESS:443 and confirm you can log in.
+
+

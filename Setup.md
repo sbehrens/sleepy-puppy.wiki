@@ -6,7 +6,7 @@ Sleepy Puppy uses:
 * pip
 * git
 
-##Test Install##
+##Test Setup##
 This test install section will get you setup quickly in a non-production environment.  
 
 ###Grab the repo

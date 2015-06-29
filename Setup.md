@@ -28,7 +28,7 @@ This test install section will get you setup quickly in a non-production environ
 
     python manage.py create_login username
 
-###Test Startup###
+##Test Startup##
 If you are just testing out Sleepy Puppy, use the following to startup the environment via command line.
 
 ###Source Virtual Environment###

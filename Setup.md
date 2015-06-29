@@ -42,7 +42,7 @@ source sleepy/bin/activate
 
     python manage.py runserver --host 0.0.0.0 --port 8000
 
-Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the crednetials you created earlier.  Take a look at <SECTION> for instructions on how to try it out!
+Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the credentials  you created earlier.  Take a look at <SECTION> for instructions on how to try it out!
 
 #Production Setup#
 The following optional steps can be performed to configure Sleepy Puppy for a more production deployment.

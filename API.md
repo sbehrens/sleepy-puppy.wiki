@@ -16,13 +16,8 @@ Here is an example for creating a new Assessment:
     Content-Length: 29
     
 
-    {"name": "stuff.netflix.com"}
+    {"name": "My eComm Assessment"}
     
-As curl command:
-
-```bash
-curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X POST -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/assessments
-```
 ###Assessment API###
 
 **API Calls**
@@ -42,7 +37,11 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 | id | integer | True (For PUT/GET/DELETE| id field for PUT/GET/DELETE requests|
 | name | string | True | The application or assessment identifier | 
 
+Here is an example to create a new Assessment using curl:
 
+```bash
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X POST -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/assessments
+```
 ###Payload API###
 
 **API Calls**
@@ -67,6 +66,12 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 | parameter | string | False | The parameter you are testing |
 | notes | string | False | Notes on the payload | 
 
+Here is an example to retrieve a specific payload using curl:
+
+```bash
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/payloads/1
+
+Here is an example JSON body you can send to generate a new payload:
 
 **POST Request**
 
@@ -96,8 +101,6 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
         "url": "http://www.foo.com/what.php?UID=2343"
     }
 
-
-       
        
 ###Capture API###
 | HTTP Method | URI | ACTION | 
@@ -105,3 +108,9 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 | GET | http://[hostname]/api/captures | Retrieve a list of captures |
 | GET | http://[hostname]/api/captures/[id] | Retrieve a specific capture | 
 | DELETE | http://[hostname]/api/captures/[id]  | Delete a capture|
+
+Here is a curl example to get a specific capture based on id:
+
+```
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET -d '{"name": "eCommerce API Review"}' https://ti.ht/api/captures/70
+```

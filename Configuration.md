@@ -40,6 +40,15 @@ MAIL_PORT = 25
 MAIL_SENDER =  os.getenv('sender', 'sleepypuppy@domain.com')
 ```
 
+## Security Setup
+The following directives are used to control your application key and CSRF key.  You should change these keys before deploying in production.  
+
+```python
+SECRET_KEY = os.getenv('secret_key', 'ThiSISMYDEEPDARKSECRET!@#')
+
+CSRF_ENABLED = True
+CSRF_SESSION_KEY = os.getenv('csrf_session_key', 'ThiSISMYDARKDARKDARKSECRET!@#')
+```
 ## Database Setup
 Sleepy Puppy uses SQLAlchmey for object relational mapping.  The Database URI can be set as an environmental variable.  The Database URI is set in the following directive in `config-default.py`:
 
@@ -68,5 +77,56 @@ If you change your database URI, you will need to recreate the DB tables by runn
 python manage.py create_db
 ```
 
+## S3 and Storage Configuration
+By default all screenshots will be stored in the 'uploads' folder in the root directory of Sleepy Puppy.  
 
+```
+UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploads')
+```
 
+You can also leverage S3 to store screenshots (recommended):  
+
+```python
+UPLOAD_SCREENSHOTS_TO_S3 = True
+S3_BUCKET = mutestbucket.foobar.net
+S3_FILES_PREFIX = "sleepypuppy"
+```
+
+## Log configuration
+You can change the debug level to INFO, WARNING, ERROR, CRITICAL depending on your needs.  
+
+```python
+LOG_LEVEL = "DEBUG"
+LOG_FILE = "sleepypuppy.log"
+```
+
+## Callback Settings
+If you are using Sleepy Puppy locally, ensure your callback protocol is set to HTTP.  If you are using Sleepy Puppy in a production like deployment, you must specify either the FQDN or Public IP address for JS callbacks.  
+
+```
+HOSTNAME = 'sleepypuppy.mycompany.com' # for getting the JS file.
+CALLBACK_HOSTNAME = HOSTNAME
+CALLBACK_PROTOCOL = 'https' # http for local dev, https for deploy
+```
+
+## Email Configuration
+If your application is deployed in AES, consider using SES for email notifications:
+
+```python
+# SES Options:
+EMAILS_USE_SES = True
+SES_REGION = 'us-east-1'
+```
+
+Alternatively, you can use a local or remote SMTP server:
+
+```
+# SMTP Options:
+MAIL_SERVER = 'localhost'
+MAIL_PORT = 25
+MAIL_SENDER =  os.getenv('sender', 'sleepypuppy@domain.com')
+#MAIL_USE_TLS = False
+#MAIL_USE_SSL = False
+#MAIL_USERNAME = 'you'
+#MAIL_PASSWORD = 'your-password'
+```

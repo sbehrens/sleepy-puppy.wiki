@@ -77,6 +77,7 @@ Sketchy uses Gunicorn to serve up content on its internal 127.0.0.1 address. Ngi
 on ubuntu:
 
 `sudo apt-get install nginx`
+
 on osx:
 
 `brew install nginx`

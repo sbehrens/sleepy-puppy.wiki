@@ -6,7 +6,9 @@ After creating an admin account, navigate to the Admin model in the Sleepy Puppy
 
 ![Token](http://i.snag.gy/vpLj9.jpg "Token")
 
-You *MUST* send the token as a header in each request.  
+You *MUST* send the token as a header in each request.  Every API call must have the following header in the request:
+
+Token: <your token here>
 
 Here is an example for creating a new Assessment:
 

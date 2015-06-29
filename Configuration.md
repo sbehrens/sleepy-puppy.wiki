@@ -2,6 +2,7 @@ The following configuration options are set in the root of Sleepy Puppy.
 
 `config-default.py` is the default configuration used by Sleepy Puppy.
 
+```python
 ## Default Configuration File
 import os
 

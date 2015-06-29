@@ -37,6 +37,7 @@ SES_REGION = 'us-east-1'
 MAIL_SERVER = 'localhost'
 MAIL_PORT = 25
 MAIL_SENDER =  os.getenv('sender', 'sleepypuppy@domain.com')
+```
 
 ## Database Setup
 Sleepy Puppy uses SQLAlchmey for object relational mapping.  The Database URI can be set as an environmental variable.  The Database URI is set in the following directive in `config-default.py`:

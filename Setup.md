@@ -27,7 +27,9 @@ This test install section will get you setup quickly in a non-production environ
 ###Create a user to access the application
 
     python manage.py create_login username
+###Create example payloads and assessment
 
+    python manage.py create_bootstrap_assessment
 ##Test Startup##
 If you are just testing out Sleepy Puppy, use the following to startup the environment via command line.
 

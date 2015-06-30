@@ -30,7 +30,8 @@ Sleepy Puppy exposes an API for users who may want to develop plugins for scanne
 [API Documentation](https://github.com/sbehrens/sleepy-puppy/blob/master/API.md)
 
 #Release History#
-V1.0 - 6/29/2015
+V0.1 Beta - 6/29/2015
+
 Initial Release
 
 #Documentation#

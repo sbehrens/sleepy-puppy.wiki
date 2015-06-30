@@ -18,4 +18,5 @@
   * [[Users|models#users]]
   * [[Admin|models#admin]]
 * [[Manage Sleepy Puppy|Manage-Sleepy-Puppy]]
+* [[Email Notifications|Email-Notifications]]
 * [[API|API]]

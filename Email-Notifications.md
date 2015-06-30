@@ -5,7 +5,7 @@ Users who want to recieve notifications can simply edit the User model and provi
 
 ![](http://i.snag.gy/KYOvM.jpg)
 
-For information on how to configure the email settings, visit the[Email Configuration Settings Page](https://github.com/sbehrens/sleepy-puppy/wiki/Configuration#email-configuration) 
+For information on how to configure the email settings, visit the [Email Configuration Settings Page](https://github.com/sbehrens/sleepy-puppy/wiki/Configuration#email-configuration) 
 
 An example email notification is below:
 

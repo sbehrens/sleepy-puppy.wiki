@@ -17,4 +17,5 @@
   * [[Captures|models#captures]]
   * [[Users|models#users]]
   * [[Admin|models#admin]]
+* [[Manage Sleepy Puppy|Manage-Sleepy-Puppy]]
 * [[API|API]]

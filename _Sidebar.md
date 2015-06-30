@@ -5,6 +5,7 @@
   * [[Test Startup|Setup#test-startup]]
   * [[Production Setup|Setup#production-setup]]
   * [[Production Startup|Setup#production-startup]]
+* [[Tutorial|tutorial]]
 * [[Configuration|Configuration]]
   * [[Security Configuration|Configuration#security-configuration]]
   * [[Database Configuration|Configuration#database-configuration]]

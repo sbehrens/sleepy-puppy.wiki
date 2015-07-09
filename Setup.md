@@ -100,16 +100,16 @@ You will need to modify the following directive to the path where you have pulle
 
 Next you can save the config file below to:
 
-`/etc/nginx/sites-available/sketchy.conf`
+`/etc/nginx/sites-available/sleepy-puppy.conf`
 ```Nginx
-    server {
+   server {
         listen      0.0.0.0:443 ssl;
-        ssl_certificate /etc/ssl/certs/server.crt;
-        ssl_certificate_key /etc/ssl/private/server.key;
+        ssl_certificate /usr/local/etc/openssl/certs/server.crt;
+        ssl_certificate_key /usr/local/etc/openssl/certs/server.key;
         access_log  /var/log/nginx/access.log;
         error_log   /var/log/nginx/error.log;
 
-        root /apps/sleepy-puppy;
+        root /apps/sketchy;
 
         location / {
             proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
@@ -119,6 +119,32 @@ Next you can save the config file below to:
             proxy_connect_timeout 30;
             proxy_read_timeout 40;
         }
+    }
+    server {
+
+       listen         80;
+       server_name    127.0.0.1;
+
+       location /callbacks {
+            proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy_redirect off;
+            proxy_pass http://127.0.0.1:8000/callbacks;
+            proxy_connect_timeout 30;
+            proxy_read_timeout 40;
+        }
+       location /up {
+            proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
+            proxy_set_header Host $http_host;
+            proxy_redirect off;
+            proxy_pass http://127.0.0.1:8000/up;
+            proxy_connect_timeout 30;
+            proxy_read_timeout 40;
+        }
+
+       location / {
+            return         301 https://$server_name$request_uri;
+       }
     }
 ```
 

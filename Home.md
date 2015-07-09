@@ -28,11 +28,3 @@ Sleepy Puppy also supports email notifications for captures received for specifi
 Sleepy Puppy exposes an API for users who may want to develop plugins for scanners such as Burp or Zap.
 
 [API Documentation](https://github.com/sbehrens/sleepy-puppy/blob/master/API.md)
-
-#Release History#
-V0.1 Beta - 6/29/2015
-
-Initial Release
-
-#Documentation#
-Documentation is maintained in the Github [Wiki](https://github.com/sbehrens/sleepy-puppy/wiki)

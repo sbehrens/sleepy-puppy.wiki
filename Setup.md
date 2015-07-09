@@ -74,6 +74,13 @@ Once you have finished the instructions at the link above, and these two files a
 ## Nginx
 Sketchy uses Gunicorn to serve up content on its internal 127.0.0.1 address. Nginx listens on 0.0.0.0 and proxies connections to Gunicorn for processing.
 
+### Start Gunicorn
+
+```
+cd /app/sleepy-puppy
+gunicorn -w 4 -b 0.0.0.0:8000 sleepypuppy:app
+```
+
 ### Install Nginx
 
 on ubuntu:

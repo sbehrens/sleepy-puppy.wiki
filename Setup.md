@@ -37,7 +37,7 @@ If you are just testing out Sleepy Puppy, use the following to startup the envir
 
 ```
 cd sleepy-puppy/
-source sleepy/bin/activate
+source sleepyenv/bin/activate
 ```
 
 ###Run the Flask Application###

@@ -21,15 +21,18 @@ This test install section will get you setup quickly in a non-production environ
 ###Install the required dependencies
 
     python setup.py install
-###Create the database
+###Create database, seed database, create default login (admin/admin)
+
+    python manage.py setup_sleepy_puppy
+
+This will initialize the database, populate the database with example Payloads, JavaScripts, and an Assessment you can use.  It will also create a default login of admin/admin.
+
+If you want to run each of these steps manually you can run:
 
     python manage.py create_db
-###Create a user to access the application
-
     python manage.py create_login username
-###Create example payloads and assessment
-
     python manage.py create_bootstrap_assessment
+
 ##Test Startup##
 If you are just testing out Sleepy Puppy, use the following to startup the environment via command line.
 
@@ -44,7 +47,7 @@ source sleepyenv/bin/activate
 
     python manage.py runserver --host 0.0.0.0 --port 8000
 
-Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the credentials  you created earlier.  
+Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the default credentials *admin/admin*.
 
 Take a look at the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tutorial) for instructions on how to try it out!
 
@@ -54,22 +57,18 @@ The following optional steps can be performed to configure Sleepy Puppy for a mo
 The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.  
 
 ## SSL Certificates
-We use the CDN notation when generating blind xss payloads (// vs http://) to save space. CDN notation resolves to the current scheme, so if you are injecting into a page hosted over ssl, the callbacks will have to be on a web server that supports ssl.
+We use the CDN notation when generating xss payloads (// vs http://) to save space. CDN notation resolves to the current scheme, so if you are injecting into a page hosted over ssl, the callbacks will have to be on a web server that supports ssl.
 
-For this guide, we will use a self-signed SSL certificate. 
+Sleepy Puppy will not work with self-signed certificates, as browsers will not load content from self-signed certs.  
 
-There are some great instructions for generating a certificate on the Ubuntu website:
-
-[Ubuntu - Create a Self Signed SSL Certificate](https://help.ubuntu.com/12.04/serverguide/certificates-and-security.html)
-
-The last commands you need to run from that tutorial are in the “Installing the Certificate” section:
+Once you have generated a trusted certificate pair, run the following commands to place the pub/priv keys in the appropriate directories:
 
 ```bash
 sudo cp server.crt /etc/ssl/certs
 sudo cp server.key /etc/ssl/private
 ```
 
-Once you have finished the instructions at the link above, and these two files are in your /etc/ssl/certs and /etc/ssl/private, you are ready to move on in this guide.
+Once these two files are in your /etc/ssl/certs and /etc/ssl/private, you are ready to move on in this guide.
 
 ## Nginx
 Sketchy uses Gunicorn to serve up content on its internal 127.0.0.1 address. Nginx listens on 0.0.0.0 and proxies connections to Gunicorn for processing.
@@ -140,6 +139,7 @@ Next you can save the config file below to:
             proxy_connect_timeout 30;
             proxy_read_timeout 40;
         }
+
        location /up {
             proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
             proxy_set_header Host $http_host;
@@ -219,4 +219,4 @@ https://yourhost.com
 
 If you are presented with a login page, you are set!
 
-Now that your production environment is setup you can create your first payload.
+Now that your production environment is setup, lets give the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tutorial) a try!

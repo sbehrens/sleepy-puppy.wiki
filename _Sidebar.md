@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Blind Cross-site Scripting Overview|blind-cross-site-scripting-overview]]
+* [[Delayed Cross-site Scripting Overview|delayed-cross-site-scripting-overview]]
 * [[Setup]]
   * [[Test Setup|Setup#test-setup]]
   * [[Test Startup|Setup#test-startup]]

@@ -22,6 +22,7 @@ The JavaScript file(s) associated with that Payload are retrieved from the serve
 For most use cases, no customization of JavaScripts is required.  All Payloads that ship with Sleepy Puppy will use the Default JavaScript unless explicitly customized. The Default Javascript performs the following actions when rendered:
 
 1. Javascript Loader loads Jquery 
+
 2. Javascript loader makes a request to /api/javascript_loader/{{payload}} where payload is the associated Payload ID.
 3. javascript_loader API returns the Default Javascript and loader executes that JavaScript.  
 
@@ -33,30 +34,26 @@ For most use cases, no customization of JavaScripts is required.  All Payloads t
 
 6. Script POSTS to /up and includes a screenshot of the capture stored in binary PNG format.
 
-## Create Your assessment
+## Create Your Assessment
 Let's start by creating a new assessment. An assessment helps keep your work organized, as well as limit the scope of email notifications when one of your payloads fire.
 
 ![](http://i.imgur.com/VC0VFVe.png)
 
-We will create an Assessment titled "XSS Game", which will include [The XSS Challenge](http://xss-quiz.int21h.jp/) web application.  
+We will create an Assessment titled "XSS Challenge", which will include [The XSS Challenge](http://xss-quiz.int21h.jp/) web application.  
 
 ## Configure Email Notifications
-Let's add your user account to this assessment to receive email notifications.  Any time a payload fires that is associated with the assessment, we will receive an email notification and can investigate further in the UI.
+Let's add your user account to this assessment to receive email notifications.  Any time a payload fires that is associated with the assessment, we will receive an email notification and can investigate the findings in the UI.
 
 Navigate to the User table, click edit on your username, and add the assessment to your account.
 
-![](http://i.imgur.com/VC0VFVe.png)
+![](http://i.imgur.com/z46k5FR.png)
 
-## Create A New Payload
-We can begin by creating a payload which we will use when testing the "XSS Challenge" web application.  If you have followed the Setup guide, you will have already created some example payloads by running:
+## Modify An Existing Payload
+Sleepy Puppy ships with a number of example Payloads.  We can begin by modifying a payload which we will use when testing the "XSS Challenge" web application. 
 
-```
-python manage.py
-```
+Let's go ahead and edit an example Payload for use.  We can provide the URL we are using for the payload, the method (POST or GET), parameter (we have left this blank as we may use it on multiple pages/parameters, notes, and finally associate the XSS Game assessment with the Payload.  Associating the Assessment with the payload will ensure we will receive an email notification when the Payload executes.
 
-Let's go ahead and edit an example payload for use.  We can provide the URL we are using for the payload, the method (POST or GET), parameter (we have left this blank as we may use it on multiple pages/parameters, notes, and finally associate the XSS Game assessment with the payload.  Associating the assessment with the payload will ensure we will receive an email notification when the payload executes.
-
-![](http://i.snag.gy/zrDnL.jpg)
+![](http://i.imgur.com/kj7SFLX.png)
 
 Once we click Submit, we will be redirected back to the Payload list view.  We can then copy the Payload and use it during our assessment.
 

@@ -71,6 +71,6 @@ You should have now received an email notification letting you know the payload 
 ##Capture UI Overview
 Navigate to the Capture portion of the web application.  We can now see all the metadata we collected from the Capture.  
 
-![](http://i.imgur.com/93dk9sd.png?1)
+![](http://i.imgur.com/oKd6Iqv.png)
 
 You can click view the screenshot, captured cookies, as well as DOM to investigate where the Payload fired.

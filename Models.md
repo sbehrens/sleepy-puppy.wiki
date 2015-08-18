@@ -2,19 +2,23 @@
 This section describes the models within Sleepy Puppy and how they interact together.  For an end-to-end example on using Sleepy Puppy, see the Tutorial section.
 
 ## Payloads
-Payloads are where you specify what and how you are testing the application. You provide some simple metadata as well as a placeholder where the application will automatically inject the JavaScript payload used to track the capture.
+Payloads are where you specify what and how you are testing the application. You provide some simple metadata as well as a placeholder where the application will automatically inject the JavaScript(s) configured for that payload.  By default, all Payloads are configured to use the Default JavaScript, which collects metadata and a screenshot where the Payload executes.
 
 ###Viewing Payloads
 
-![Payload View](http://i.snag.gy/f6sbb.jpg)
+![Payload View](http://i.imgur.com/5my7wHi.png)
 
 The Payload view is a collection of all of the Paylods you have created for testing blind cross-site scripting. Payloads that have Captures will have a "Yes" in the Captured column.
 
+You will notice the Snooze and Run Once icons in the Payload view.  If a Payload is "Snoozed", it will not execute any JavaScript if the Payload is executed.  If a Payload is set to "Run Once", the Payload will only execute JavaScript one time before disabling JavaScript execution.  
+
 ###Creating Payloads
 
-![Payload](http://i.snag.gy/YKch9.jpg)
+![Payload](http://i.imgur.com/glwtsyc.png)
 
-When creating payloads, provide the Payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically build you out a custom JavaScript file.  The rest of the fields are optional.
+When creating payloads, provide the Payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically inject a payload identifier and the JavaScript loader.  Let's walk through each configuration option for Payloads:
+
+
 
 Next, copy the Payload from the Payload View and inject it in the application you are testing.  
 

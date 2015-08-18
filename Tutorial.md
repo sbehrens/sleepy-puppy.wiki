@@ -3,7 +3,7 @@ This section will describe how Sleepy Puppy is organized, as well as walk throug
 
 This tutorial does not demonstrate a delayed xss payload propagating through internal systems, but does provide you with the tools/techniques to use those payloads in your own applications.  For testing internal systems, it is suggested to consider data elements which may propagate to other applications.  Some examples may include:
 
-* First name/Last name
+* First name/last name
 * User-agent strings
 * Chat systems
 
@@ -23,9 +23,9 @@ For most use cases, no customization of JavaScripts is required.  All Payloads t
 
 1. Javascript Loader loads Jquery 
 2. Javascript loader makes a request to /api/javascript_loader/{{payload}} where payload is the associated Payload ID.
-3.  javascript_loader API returns the Default Javascript and loader executes that JavaScript.  
+3. javascript_loader API returns the Default Javascript and loader executes that JavaScript.  
 
-4.  Default JavaScript loads the HTML2Canvas framework
+4. Default JavaScript loads the HTML2Canvas framework
 
 5. Script POSTS to /callbacks and includes:
 
@@ -45,7 +45,7 @@ Let's add your user account to this assessment to receive email notifications.  
 
 Navigate to the User table, click edit on your username, and add the assessment to your account.
 
-![](http://i.snag.gy/sPcZA.jpg)
+![](http://i.imgur.com/VC0VFVe.png)
 
 ## Create A New Payload
 We can begin by creating a payload which we will use when testing the "XSS Challenge" web application.  If you have followed the Setup guide, you will have already created some example payloads by running:

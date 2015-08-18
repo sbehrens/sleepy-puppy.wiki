@@ -36,7 +36,7 @@ For most use cases, no customization of JavaScripts is required.  All Payloads t
 ## Create Your assessment
 Let's start by creating a new assessment. An assessment helps keep your work organized, as well as limit the scope of email notifications when one of your payloads fire.
 
-![](http://i.snag.gy/eojPc.jpg)
+![](http://i.imgur.com/VC0VFVe.png)
 
 We will create an Assessment titled "XSS Game", which will include [The XSS Challenge](http://xss-quiz.int21h.jp/) web application.  
 

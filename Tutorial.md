@@ -62,15 +62,15 @@ Using Firefox, visit the XSS Challenge Web Application (http://xss-quiz.int21h.j
 
 If you have the Developer console open, you will see our script get loaded and the callbacks succeed. 
 
-![](http://i.snag.gy/P8tlZ.jpg) 
+![](http://i.imgur.com/KX4PF8C.png) 
 
 You should have now received an email notification letting you know the payload fired:
 
-![](http://i.snag.gy/x3bCX.jpg)
+![](http://i.imgur.com/93dk9sd.png)
 
 ##Capture UI Overview
-Navigate to the Capture portion of the web application.  We can now see all the metadata we collected from the capture.  
+Navigate to the Capture portion of the web application.  We can now see all the metadata we collected from the Capture.  
 
-![](http://i.snag.gy/ThdNz.jpg)
+![](http://i.imgur.com/93dk9sd.png?1)
 
-You can click view the screenshot, captured cookies, as well as DOM to investigate where the payload fired.
+You can click view the screenshot, captured cookies, as well as DOM to investigate where the Payload fired.

@@ -89,7 +89,8 @@ SQLALCHEMY_DATABASE_URI = 'mysql://sleepydb:super_password@sleepy.blahblah.us-we
 If you change your database URI, you will need to recreate the DB tables by running:
 
 ```bash
-python manage.py create_db
+python manage.py drop_db
+python manage.py setup_sleepy_puppy
 ```
 
 ## S3 and Storage Configuration
@@ -144,4 +145,13 @@ MAIL_SENDER =  os.getenv('sender', 'sleepypuppy@domain.com')
 #MAIL_USE_SSL = False
 #MAIL_USERNAME = 'you'
 #MAIL_PASSWORD = 'your-password'
+```
+
+## Allowed Domains
+If you want to limit captures for certain domains, you can create a whitelist here.  This may be helpful if you are spraying Payloads in a large number of applications and want to limit Sleepy Puppy's scope.
+
+```
+# Captures will only be logged from the following list of domains
+# By default, it will allow all domains if list is empty
+ALLOWED_DOMAINS = []
 ```

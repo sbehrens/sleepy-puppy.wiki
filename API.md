@@ -49,6 +49,7 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 ##Javascript API##
 
 **API Calls**
+
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/javascript | Retrieve a list of JavaScripts |
@@ -75,6 +76,7 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 ##Javascript Loader##
 
 **API Calls**
+
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/javascript_loader/<id> | Retrieve an ordered list of JavaScripts associated with a Payload |

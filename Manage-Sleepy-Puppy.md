@@ -7,8 +7,13 @@ runserver will start the Flask application with the default Flask web server.
 
 `python manage.py runserver`
 
+### setup_sleepy_puppy
+setup_sleepy_puppy will create the database, create a default login (admin/admin), and seed the database with example Payloads, JavaScripts, and an Assessment.
+
+`python manage.py setup_sleepy_puppy`
+
 ### create_db
-create_db will create a database with the capture table.
+create_db will create a database.
 
 `python manage.py create_db`
 
@@ -22,13 +27,18 @@ create_login will create an admin account you can use to log into the UI.
 
 `python manage.py create_login user1`
 
+### default_login
+default_login will create an admin account (admin/admin)
+
+`python manage.py default_login`
+
 ### make_shell_context
 make_shell_context creates a python REPL with several default imports in the context of the app.
 
 `python manage.py make_shell_context`
 
 ### create_bootstrap_assessment
-create_bootstrap_assessment will seed the application with a general assessment and a few default payloads.  Recommended.
+create_bootstrap_assessment will seed the application with a general Assessment, Payloads, and JavaScripts.  Recommended.
 
 `python manage.py create_bootstrap_assessment`
 

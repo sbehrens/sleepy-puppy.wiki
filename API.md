@@ -153,6 +153,7 @@ Here is an example JSON body you can send to generate a new payload:
 ##Capture API##
 
 **API Calls**
+
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/captures | Retrieve a list of Captures |
@@ -168,6 +169,7 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 ##Generic Collector API##
 
 **API Calls**
+
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/generic_collector | Retrieve a list of Generic Collections |
@@ -183,6 +185,7 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 ##Access Log API##
 
 **API Calls**
+
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
 | GET | http://[hostname]/api/access_log | Retrieve a list of the Access Log |

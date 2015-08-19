@@ -2,6 +2,8 @@ Delayed XSS vulnerabilities are a variant on stored cross-site scripting vulnera
 
 Often when testing for client side injections (HTML/JS/etc.) security engineers are looking for where the injection occurs within the application they are testing *only*.  While this provides ample coverage for the application in scope, there is a possibility that the code engineers are injecting may be reflected back in a completely separate application.  
 
-An example would be a signup for an eCommerce website. One can imagine a field such as "First Name" which gets reflected back throughout the eCommerce website. But what about the helpdesk application when a user has a question? We can imagine that first name field may get reflected back out in the helpdesk application. It's also possible that the help desk user logs into another application to retrieve more information on you when you ask a question like a knowledgebase application. That application may also reflect the "First Name" parameter.
+An example would be a signup for an eCommerce website. One can imagine a field such as "First Name" which gets reflected back throughout the eCommerce website. But what about the helpdesk application when a user has a question? We can imagine that first name field may get reflected back out in the helpdesk application. 
 
-Deplayed cross-site scripting allows you to test a deeper scope and breadth of the 'data' flow within an endpoint.
+!()[http://i.imgur.com/Tbvy53C.png]
+
+Delayed cross-site scripting allows you to test a deeper scope and breadth of the 'data' flow within an endpoint.

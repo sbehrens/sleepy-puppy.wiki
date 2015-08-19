@@ -6,7 +6,7 @@ After creating an admin account, navigate to the Admin model in the Sleepy Puppy
 
 ![Token](http://i.snag.gy/vpLj9.jpg "Token")
 
-You *MUST* send the token as a header in each request.  Every API call must have the following header in the request:
+You *MUST* send the token as a header in each request (except the j`avascript_loader` endpoint).  Every API call must have the following header in the request:
 
 Token: \<your token here\>
 
@@ -46,6 +46,31 @@ Here is an example to create a new Assessment using curl:
 curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X POST -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/assessments
 ```
 
+##Javascript API##
+
+**API Calls**
+| HTTP Method | URI | ACTION | 
+| ----------- | --- | ------ |
+| GET | http://[hostname]/api/javascript | Retrieve a list of JavaScripts |
+| GET | http://[hostname]/api/javascript/[id] | Retrieve a specific JavaScript | 
+| POST | http://[hostname]/api/javascript | Create a new JavaScript |
+| PUT | http://[hostname]/api/javascript/[id] | Update a specific JavaScript |
+| DELETE | http://[hostname]/api/payloads/[id]  | Delete a JavaScript|
+
+**JSON parameters**
+
+| Parameter | Type | Required | Description | 
+| --------- | ---- | -------- | ----------- |
+| id | integer | True (For PUT/GET/DELETE| id field for PUT/GET/DELETE requests|
+| name | string | True | The name of the JavaScript| 
+| code | string | False | The JavaScript code | 
+| notes | string | False | Notes on the JavaScript | 
+
+Here is an example to retrieve a specific JavaScript using curl:
+
+```bash
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript/1
+```
 
 ##Payload API##
 
@@ -70,11 +95,13 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 | url | string | False | The URL you are testing | 
 | parameter | string | False | The parameter you are testing |
 | notes | string | False | Notes on the payload | 
+| snooze | boolean | False | If snooze is enabled, no JavaScripts will be expected for this Payload | 
+| run_once | boolean | False | If run_once is enabled, the Payload will only execute JavaScripts one time | 
 
 Here is an example to retrieve a specific payload using curl:
 
 ```bash
-curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/payloads/1
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET  https://127.0.0.1:443/api/payloads/1
 ```
 
 Here is an example JSON body you can send to generate a new payload:

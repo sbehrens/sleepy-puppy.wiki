@@ -47,7 +47,7 @@ source sleepyenv/bin/activate
 
     python manage.py runserver --host 0.0.0.0 --port 8000
 
-Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the default credentials *admin/<the password you used>*.
+Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the default credentials *admin/[the password you used]*.
 
 Take a look at the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tutorial) for instructions on how to try it out!
 

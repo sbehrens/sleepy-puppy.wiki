@@ -4,7 +4,7 @@ This section describes the models within Sleepy Puppy and how they interact toge
 ## Javascript
 Javascript model allows you to define the JavaScript that will be executed when a Payload is triggered in a browser.  Sleepy Puppy ships with a few different JavaScripts demonstrating the flexibility of the tool.  The Default Javascript collects metadata including URL, Referrer, User Agent, DOM, Cookies, and generates a screenshot where the Payload executed.  
 
-## Javascripts View
+## Javascript View
 The default view just shows the name and description of each JavaScript.  To actually view the source, click the edit button.
 
 ![](http://i.imgur.com/T3Q3mgC.png)

@@ -26,7 +26,7 @@ Sleepy Puppy provides you with a number of payloads, JavaScripts, and captures/c
 
 Testers can leverage the Sleepy Puppy Assessment model, to categorize payloads and subscribe to email notifications when delayed cross-site scripting events are triggered.
 
-The default JavaScript we use most often generates useful capture metadata including the url, DOM with payload highlighting, user-agent, cookies, referer header, and a screenshot of the application where the payload executed.  This provides the tester ample knowledge to quickly identify what the application is so they may mitigate the vulnerability quickly.  As payloads propagate throughout a network, the tester can trace what applications the payload executes in throughout the payload’s lifecycle.
+The default JavaScript generates useful capture metadata including the url, DOM with payload highlighting, user-agent, cookies, referer header, and a screenshot of the application where the payload executed.  This provides the tester ample knowledge to quickly identify what the application is vulnerable so they may mitigate the vulnerability quickly.  As payloads propagate throughout a network, the tester can trace what applications the payload executes in throughout the payload’s lifecycle.
 
 Sleepy Puppy also supports email notifications for captures received for specific assessments.
 

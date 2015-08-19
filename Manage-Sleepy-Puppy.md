@@ -8,7 +8,7 @@ runserver will start the Flask application with the default Flask web server.
 `python manage.py runserver`
 
 ### setup_sleepy_puppy
-setup_sleepy_puppy will create the database, create a default login (admin/admin), and seed the database with example Payloads, JavaScripts, and an Assessment.
+setup_sleepy_puppy will create the database, create a default login (admin/[password you choose]), and seed the database with example Payloads, JavaScripts, and an Assessment.
 
 `python manage.py setup_sleepy_puppy`
 

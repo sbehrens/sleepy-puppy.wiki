@@ -1,6 +1,27 @@
 #Models
 This section describes the models within Sleepy Puppy and how they interact together.  For an end-to-end example on using Sleepy Puppy, see the Tutorial section.
 
+## Javascript
+Javascript model allows you to define the JavaScript that will be executed when a Payload is triggered in a browser.  Sleepy Puppy ships with a few different JavaScripts demonstrating the flexibility of the tool.  The Default Javascript collects metadata including URL, Referrer, User Agent, DOM, Cookies, and generates a screenshot where the Payload executed.  
+
+## Viewing Javascripts 
+The default view just shows the name and description of each JavaScript.  To actually view the source, click the edit button.
+
+![](http://i.imgur.com/T3Q3mgC.png)
+
+## Editing and Creating JavaScripts
+The editor provides syntax highlighting to make it easier to work on integrating your own JavaScripts into Sleepy Puppy.  
+
+![](http://i.imgur.com/jQN0R7u.png)
+
+When writing your own JavaScripts, the following Jinja2 templates are supported and will automatically be filled in by Sleepy Puppy:
+
+* `{{callback_protocol}}` - Will insert the correct schema
+* `{{hostname}}` - Hostname of the running server for callbacks
+* `{{payload}}` - Payload identifier to associate the Capture or Collection with. 
+
+If you would like to use the Generic Collector endpoint (described below), take a look at the `Generic Collector: IP Address` example included with Sleepy Puppy.   
+
 ## Payloads
 Payloads are where you specify what and how you are testing the application. You provide some simple metadata as well as a placeholder where the application will automatically inject the JavaScript(s) configured for that payload.  By default, all Payloads are configured to use the Default JavaScript, which collects metadata and a screenshot where the Payload executes.
 
@@ -39,15 +60,15 @@ When creating Payloads, provide the Payload string. Use the $1 placeholder for t
 Next, copy the Payload from the Payload View and inject it in the application you are testing.  
 
 ####URL 
-*optional
+_optional_
 URL can be a useful way to keep track of where you are testing the Payload.  Depending on your use case you may find tracking to be easier by simply creating an Assessment for a group of Payloads but Sleepy Puppy provides you some flexibility on approach.  
 
 ####Method
-*optional
+_optional_
 You can also specify the HTTP method of the URL you are testing.  
 
 ####Parameter
-*optional
+_optional_
 An optional field to specify what parameter this payload was tested in.
 
 ####Snooze
@@ -77,6 +98,22 @@ As well as the DOM, which also hightlights where in the code your payload was ex
 ![DOM View](http://i.imgur.com/ddOkzIm.png "DOM View")
 
 *NOTE*: The DOM will not highlight dynamic payloads (payloads that change/rewrite the DOM before execution).  
+
+##Generic Collector##
+The Generic Collector model provides a way for you to capture any textual data (currently binary is not supported) from any JavaScript loaded when a Payload fires.  This provides you the flexibility to do very customized JavaScript executions and still leverage the power of Sleepy Puppy notifications and persistence.
+
+When writing JavaScripts for the Generic Collector your callback needs to provide the following POST parameters:
+
+* `payload` - Payload identifier associated with this JavaScript.  Consider using the {{payload}} template.
+* `javascript_name` - Name of the JavaScript for reference.
+* `data` - Textual data in any format you choose (except Binary).
+
+You can post this data back to: `"{{callback_protocol}}://{{hostname}}/generic_callback"`
+
+###Viewing the Generic Collector
+The Generic Collector provides you with a very simple view of relevant information including your data.  In the example below, we leveraged a script that made an Ajax call to determine the IP address of the client that executed the Payload.  We then placed that in the data parameter:
+
+![](http://i.imgur.com/qv0iXFk.png)
 
 ##Users##
 The User model allows you to specify email notifications for specific assessments.  A user can subscribe to notifications for multiple assessments.

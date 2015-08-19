@@ -72,6 +72,19 @@ Here is an example to retrieve a specific JavaScript using curl:
 curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript/1
 ```
 
+##Javascript Loader##
+
+**API Calls**
+| HTTP Method | URI | ACTION | 
+| ----------- | --- | ------ |
+| GET | http://[hostname]/api/javascript_loader/<id> | Retrieve an ordered list of JavaScripts associated with a Payload |
+
+Here is an example to retrieve a list of JavaScripts for a Payload using curl:
+
+```bash
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript_loader/1
+```
+
 ##Payload API##
 
 **API Calls**

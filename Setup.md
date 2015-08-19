@@ -21,16 +21,16 @@ This test install section will get you setup quickly in a non-production environ
 ###Install the required dependencies
 
     python setup.py install
-###Create database, seed database, create default login (admin/admin)
+###Create database, seed database, create default login with 'admin' user
 
     python manage.py setup_sleepy_puppy
 
-This will initialize the database, populate the database with example Payloads, JavaScripts, and an Assessment you can use.  It will also create a default login of admin/admin.
+This will initialize the database, populate the database with example Payloads, JavaScripts, and an Assessment you can use.  It will also create a default user account 'admin' where you must specify the password.
 
 If you want to run each of these steps manually you can run:
 
     python manage.py create_db
-    python manage.py create_login username
+    python manage.py create_login admin
     python manage.py create_bootstrap_assessment
 
 ##Test Startup##
@@ -47,7 +47,7 @@ source sleepyenv/bin/activate
 
     python manage.py runserver --host 0.0.0.0 --port 8000
 
-Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the default credentials *admin/admin*.
+Now that Sleepy Puppy is running, visit the host at: http://127.0.0.1:8000 and log in using the default credentials *admin/<the password you used>*.
 
 Take a look at the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tutorial) for instructions on how to try it out!
 

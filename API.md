@@ -149,14 +149,46 @@ Here is an example JSON body you can send to generate a new payload:
 
        
 ##Capture API##
+
+**API Calls**
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
-| GET | http://[hostname]/api/captures | Retrieve a list of captures |
-| GET | http://[hostname]/api/captures/[id] | Retrieve a specific capture | 
-| DELETE | http://[hostname]/api/captures/[id]  | Delete a capture|
+| GET | http://[hostname]/api/captures | Retrieve a list of Captures |
+| GET | http://[hostname]/api/captures/[id] | Retrieve a specific Capture | 
+| DELETE | http://[hostname]/api/captures/[id]  | Delete a Capture|
 
-Here is a curl example to get a specific capture based on id:
+Here is a curl example to get a specific Capture based on id:
 
 ```
-curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET -d '{"name": "eCommerce API Review"}' https://ti.ht/api/captures/70
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET  https://127.0.0.1:443/api/captures/1
+```
+
+##Generic Collector API##
+
+**API Calls**
+| HTTP Method | URI | ACTION | 
+| ----------- | --- | ------ |
+| GET | http://[hostname]/api/generic_collector | Retrieve a list of Generic Collections |
+| GET | http://[hostname]/api/generic_collector/[id] | Retrieve a Generic Collection | 
+| DELETE | http://[hostname]/api/generic_collector/[id]  | Delete a Generic Collection|
+
+Here is a curl example to get a specific Generic Collection based on id:
+
+```
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET  https://127.0.0.1:443/api/generic_collection/1
+```
+
+##Access Log API##
+
+**API Calls**
+| HTTP Method | URI | ACTION | 
+| ----------- | --- | ------ |
+| GET | http://[hostname]/api/access_log | Retrieve a list of the Access Log |
+| GET | http://[hostname]/api/access_log/[id] | Retrieve a specific Access Log | 
+| DELETE | http://[hostname]/api/access_log/[id]  | Delete an Access Log|
+
+Here is a curl example to get a specific Access Log based on id:
+
+```
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET  https://127.0.0.1:443/api/access_log/1
 ```

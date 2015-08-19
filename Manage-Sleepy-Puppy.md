@@ -25,10 +25,10 @@ drop_db will drop the database.
 ### create_login
 create_login will create an admin account you can use to log into the UI.
 
-`python manage.py create_login user1`
+`python manage.py create_login admin`
 
 ### default_login
-default_login will create an admin account (admin/admin)
+default_login will create an admin account (admin/admin).  You should ensure you change this password!
 
 `python manage.py default_login`
 

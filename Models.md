@@ -16,9 +16,14 @@ You will notice the Snooze and Run Once icons in the Payload view.  If a Payload
 
 ![Payload](http://i.imgur.com/glwtsyc.png)
 
-When creating payloads, provide the Payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically inject a payload identifier and the JavaScript loader.  Let's walk through each configuration option for Payloads:
+Payloads are the actual strings you will inject in applications to load JavaScripts to facilitate a capture.  Let's walk through each configuration option for Payloads:
 
+####Javascripts
 
+A number of Javascripts ship with Sleepy Puppy.  Here you can 'chain' JavaScripts together, where they will execute in order.  It should be noted that JavaScripts with Asynchronous calls may execute at different times than the order which they are evaluated.  You may define your own custom JavaScripts as well.  If you are curious on logging arbitrary data, take a look at the source code for the "Generic Collector: IP Address" JavaScript.
+
+####Payload
+Sleepy puppy provides a few basic XSS Payloads you can use for testing.  When creating Payloads, provide the Payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically inject a Payload identifier and the JavaScript loader. 
 
 Next, copy the Payload from the Payload View and inject it in the application you are testing.  
 

@@ -22,7 +22,7 @@ Sleepy Puppy helps facilitate inter-application XSS testing by providing JavaScr
 These payloads and the JavaScripts that define them are completely customizable, allowing you to capture only the information you need depending on your environment.
 
 ##How Does Sleepy Puppy Do It?##
-Sleepy Puppy provides you with a number of payloads, Javascripts, and captures/collectors.  Payloads are the actual XSS strings that are used to load Sleepy Puppy Javascripts.  The JavaScripts provide a way to collect the information on the client and application where the payload was executed.  Captures and Collectors allow you to view the data you have returned from your Javascripts.  Everything is configurable and you can create your own payloads and javascripts as needed.
+Sleepy Puppy provides you with a number of payloads, JavaScripts, and captures/collectors.  Payloads are the actual XSS strings that are used to load Sleepy Puppy JavaScripts.  The JavaScripts provide a way to collect the information on the client and application where the payload was executed.  Captures and Collectors allow you to view the data you have returned from your JavaScripts.  Everything is configurable and you can create your own payloads and JavaScripts as needed.
 
 Testers can leverage the Sleepy Puppy Assessment model, to categorize payloads and subscribe to email notifications when delayed cross-site scripting events are triggered.
 

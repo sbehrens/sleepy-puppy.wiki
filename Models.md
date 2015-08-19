@@ -4,7 +4,7 @@ This section describes the models within Sleepy Puppy and how they interact toge
 ## Javascript
 Javascript model allows you to define the JavaScript that will be executed when a Payload is triggered in a browser.  Sleepy Puppy ships with a few different JavaScripts demonstrating the flexibility of the tool.  The Default Javascript collects metadata including URL, Referrer, User Agent, DOM, Cookies, and generates a screenshot where the Payload executed.  
 
-## Viewing Javascripts 
+## Javascripts View
 The default view just shows the name and description of each JavaScript.  To actually view the source, click the edit button.
 
 ![](http://i.imgur.com/T3Q3mgC.png)
@@ -25,7 +25,7 @@ If you would like to use the Generic Collector endpoint (described below), take 
 ## Payloads
 Payloads are where you specify what and how you are testing the application. You provide some simple metadata as well as a placeholder where the application will automatically inject the JavaScript(s) configured for that payload.  By default, all Payloads are configured to use the Default JavaScript, which collects metadata and a screenshot where the Payload executes.
 
-###Viewing Payloads
+###Payloads View
 
 ![Payload View](http://i.imgur.com/5my7wHi.png)
 
@@ -85,7 +85,7 @@ Here you can configure N number of assessments to organize your workflows as wel
 ## Captures
 Captures are where you can view all of the triggered cross-site scripting events.  
 
-###Viewing Captures###
+###Captures View###
 ![Capture View](http://i.imgur.com/6Uq4fEE.png "Capture View")
 After Sleepy Puppy collects a Capture, you can view a table containing the Captures.  We can see the URL, User Agent, Cookies, DOM, and a Screenshot associated with the capture.  
 
@@ -110,10 +110,18 @@ When writing JavaScripts for the Generic Collector your callback needs to provid
 
 You can post this data back to: `"{{callback_protocol}}://{{hostname}}/generic_callback"`
 
-###Viewing the Generic Collector
+###Generic Collector View
 The Generic Collector provides you with a very simple view of relevant information including your data.  In the example below, we leveraged a script that made an Ajax call to determine the IP address of the client that executed the Payload.  We then placed that in the data parameter:
 
 ![](http://i.imgur.com/qv0iXFk.png)
+
+##Access Log##
+The Access Log provides an alternative way to potentially flag an injection issue.  Sometimes due to either specific restrictions in an environment, JavaScript namespace conflicts, browser instability or web application instability, a JavaScript may not execute.  If your Assessment has Access Log enabled, any Payloads associated with that assessment will log a record in the Access Log if a browser makes a get request that includes that Payload ID.
+
+###Access Log View
+The Access Log will provide you with the date the request was made, which Assessment was associated with the request, Referer (if included), User Agent, and IP address.  
+
+![](http://i.imgur.com/S9WES5r.png)
 
 ##Users##
 The User model allows you to specify email notifications for specific assessments.  A user can subscribe to notifications for multiple assessments.
@@ -128,7 +136,20 @@ There are two users in this example that will receive notifications when a captu
 
 Simply specify your email address and what assessments (if any) you would like to receive notifications for.  
 
-## Admin
+##Assessment
+An Assessment is a logical way to organize your workflows around XSS testing.  Assessments can be associated with Payloads to allow you to receive email notifications when Payloads execute.  Assessments can also be configured to log access requests to any Payload even if it doesn't fire, which may be useful if you are running into namespace conflicts or problems with executing JavaScripts on certain applications.
+
+###Assessment View
+The assessment view will display the name of the assessment as well if Access Log is enabled. 
+
+![](http://i.imgur.com/mFngZNv.png)
+
+###Create or Edit an Assessment
+Simply specify the Assessment name and if you would like to enable the Access Log.
+
+![](http://i.imgur.com/koHkMSC.png)
+
+##Admin
 
 Admin is where you can setup how user access to sleepy puppy. All users who are a member of the Admin model have the same permissions.
 
@@ -141,7 +162,7 @@ The Admin view lists the members who have access to sleepy puppy. In addition, a
 
 There are two ways to create an admin account. The first is via command line:
 
-`python manage.py create_login`
+`python manage.py create_login foo`
 
 The second is via the Admin page (once you are authenticated):
 

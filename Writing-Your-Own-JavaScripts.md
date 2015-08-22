@@ -3,7 +3,7 @@ The default JavaScript and the other examples that ship with Sleepy Puppy should
 
 For reference, lets step through one of the JavaScripts: Default without Screenshot.  We will use this one because it is very straightforward.  
 
-#Default without Screenshot
+##Default Without Screenshot
 ```javascript
 function capture(){
           var user_agent = navigator.userAgent;

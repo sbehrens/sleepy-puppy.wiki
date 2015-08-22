@@ -23,6 +23,7 @@
   * [[Assessment|models#assessment]]
   * [[Admin|models#admin]]
 * [[Loader.js|Loader.js]]
+* [[Writing Your Own JavaScripts|Writing-Your-Own-JavaScripts]]
 * [[Manage Sleepy Puppy|Manage-Sleepy-Puppy]]
 * [[Email Notifications|Email-Notifications]]
 * [[API|API]]

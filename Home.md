@@ -22,13 +22,11 @@ Sleepy Puppy helps facilitate inter-application XSS testing by providing JavaScr
 These payloads and the JavaScripts that define them are completely customizable, allowing you to capture only the information you need depending on your environment.
 
 ##How Does Sleepy Puppy Do It?##
-Sleepy Puppy provides you with a number of payloads, JavaScripts, and captures/collectors.  Payloads are the actual XSS strings that are used to load Sleepy Puppy JavaScripts.  The JavaScripts provide a way to collect the information on the client and application where the payload was executed.  Captures and Collectors allow you to view the data you have returned from your JavaScripts.  Everything is configurable and you can create your own payloads and JavaScripts as needed.
+Sleepy Puppy provides you with a number of payloads, JavaScripts, and captures/collectors.  Payloads are the actual XSS strings that are used to load Sleepy Puppy JavaScripts.  The JavaScripts provide a way to collect the information on the client and application where the payload was executed.  Captures and collectors allow you to view the data you have returned from your JavaScripts.  Everything is configurable and you can create your own payloads and JavaScripts as needed.
 
-Testers can leverage the Sleepy Puppy Assessment model, to categorize payloads and subscribe to email notifications when delayed cross-site scripting events are triggered.
+Testers can leverage the Sleepy Puppy assessment model which provides unique Payloads for each assessment as well as provides a way for uses to subscribe to email notifications when delayed cross-site scripting events are triggered.
 
 The default JavaScript generates useful capture metadata including the url, DOM with payload highlighting, user-agent, cookies, referer header, and a screenshot of the application where the payload executed.  This provides the tester ample knowledge to quickly identify what the application is vulnerable so they may mitigate the vulnerability quickly.  As payloads propagate throughout a network, the tester can trace what applications the payload executes in throughout the payload’s lifecycle.
-
-Sleepy Puppy also supports email notifications for captures received for specific assessments.
 
 Sleepy Puppy exposes an API for users who may want to develop plugins for scanners such as Burp or Zap.
 

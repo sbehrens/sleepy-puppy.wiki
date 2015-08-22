@@ -44,7 +44,7 @@ Payloads are the actual strings you will inject in applications to load JavaScri
 A number of Javascripts ship with Sleepy Puppy.  Here you can 'chain' JavaScripts together, where they will execute in order.  It should be noted that JavaScripts with asynchronous calls may execute at different times than the order which they are evaluated.  You may define your own custom JavaScripts as well.  If you are curious on logging arbitrary data, take a look at the source code for the "Generic Collector: IP Address" JavaScript.
 
 ####Payload
-Sleepy puppy provides a few basic XSS Payloads you can use for testing.  They are enumerated below:
+Sleepy puppy provides a few basic XSS payloads you can use for testing.  They are enumerated below:
 
 ```
 '<script src=$1></script>'
@@ -56,18 +56,14 @@ Sleepy puppy provides a few basic XSS Payloads you can use for testing.  They ar
 """Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36 '"><img src=x onerror="var s=document.createElement('script');s.src='$1';document.getElementsByTagName('head')[0].appendChild(s);">"""
 ```
 
-When creating Payloads, provide the Payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically inject a Payload identifier and the JavaScript loader. 
-
-
-####Assessments
-Here you can configure N number of assessments to organize your workflows as well as subscribe to email notifications when a Payload fires.  
+When creating payloads, provide the payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically inject a Payload identifier and the JavaScript loader. 
 
 ## Captures
 Captures are where you can view all of the triggered cross-site scripting events.  
 
 ###Captures View###
 ![Capture View](http://i.imgur.com/6Uq4fEE.png "Capture View")
-After Sleepy Puppy collects a Capture, you can view a table containing the Captures.  We can see the URL, User Agent, Cookies, DOM, and a Screenshot associated with the capture.  
+After Sleepy Puppy collects a capture, you can view a table containing the captures.  We can see the URL, user agent, cookies, DOM, and a screenshot associated with the capture.  
 
 You can examine the captured cookies by clicking "View Cookies":
 
@@ -80,26 +76,27 @@ As well as the DOM, which also hightlights where in the code your payload was ex
 *NOTE*: The DOM will not highlight dynamic payloads (payloads that change/rewrite the DOM before execution).  
 
 ##Generic Collector##
-The Generic Collector model provides a way for you to capture any textual data (currently binary is not supported) from any JavaScript loaded when a Payload fires.  This provides you the flexibility to do very customized JavaScript executions and still leverage the power of Sleepy Puppy notifications and persistence.
+The generic collector model provides a way for you to capture any textual data (currently binary is not supported) from any JavaScript loaded when a Payload fires.  This provides you the flexibility to do very customized JavaScript executions and still leverage the power of Sleepy Puppy notifications and persistence.
 
-When writing JavaScripts for the Generic Collector your callback needs to provide the following POST parameters:
+When writing JavaScripts for the generic collector your callback needs to provide the following POST parameters:
 
 * `payload` - Payload identifier associated with this JavaScript.  Consider using the {{payload}} template.
+* `assessment` - Assessment identifier associated with this JavaScript.  Consider using the {{assessment}} template.
 * `javascript_name` - Name of the JavaScript for reference.
 * `data` - Textual data in any format you choose (except Binary).
 
 You can post this data back to: `"{{callback_protocol}}://{{hostname}}/generic_callback"`
 
 ###Generic Collector View
-The Generic Collector provides you with a very simple view of relevant information including your data.  In the example below, we leveraged a script that made an Ajax call to determine the IP address of the client that executed the Payload.  We then placed that in the data parameter:
+The generic collector provides you with a very simple view of relevant information including your data.  In the example below, we leveraged a script that made an AJAX call to determine the IP address of the client that executed the payload.  We then placed that in the data parameter:
 
 ![](http://i.imgur.com/qv0iXFk.png)
 
 ##Access Log##
-The Access Log provides an alternative way to potentially flag an injection issue.  Sometimes due to either specific restrictions in an environment, JavaScript namespace conflicts, browser instability or web application instability, a JavaScript may not execute.  If your Assessment has Access Log enabled, any Payloads associated with that assessment will log a record in the Access Log if a browser makes a get request that includes that Payload ID.
+The access log provides an alternative way to potentially flag an injection issue.  Sometimes due to either specific restrictions in an environment, JavaScript namespace conflicts, browser instability or web application instability, a JavaScript may not execute.  If your assessment has access log enabled, any payloads associated with that assessment will log a record in the access log if a browser makes a get request that includes that payload identifier.
 
 ###Access Log View
-The Access Log will provide you with the date the request was made, which Assessment was associated with the request, Referer (if included), User Agent, and IP address.  
+The access log will provide you with the date the request was made, which assessment was associated with the request, referer (if included), user agent, and IP address.  
 
 ![](http://i.imgur.com/S9WES5r.png)
 
@@ -109,7 +106,7 @@ The User model allows you to specify email notifications for specific assessment
 ###User View###
 ![User View](http://i.snag.gy/mG4wQ.jpg "User View")
 
-There are two users in this example that will receive notifications when a capture is received for a particular assessment(s).
+There are two users in this example that will receive notifications when a capture or generic collector is received for a particular assessment(s).
 
 ###Create User###
 ![Create User](http://i.snag.gy/1q38H.jpg "Create User")
@@ -117,7 +114,7 @@ There are two users in this example that will receive notifications when a captu
 Simply specify your email address and what assessments (if any) you would like to receive notifications for.  
 
 ##Assessment
-An Assessment is a logical way to organize your workflows around XSS testing.  Assessments can be associated with Payloads to allow you to receive email notifications when Payloads execute.  Assessments can also be configured to log access requests to any Payload even if it doesn't fire, which may be useful if you are running into namespace conflicts or problems with executing JavaScripts on certain applications.
+An assessment is a logical way to organize your workflows around XSS testing.  Assessments can be associated with payloads to allow you to receive email notifications when Payloads execute.  Assessments can also be configured to log access requests to any Payload even if it doesn't fire, which may be useful if you are running into namespace conflicts or problems with executing JavaScripts on certain applications.
 
 ###Assessment View
 The assessment view will display the name of the assessment as well if Access Log is enabled. 

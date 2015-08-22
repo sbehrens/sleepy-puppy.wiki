@@ -6,7 +6,7 @@ After creating an admin account, navigate to the Admin model in the Sleepy Puppy
 
 ![Token](http://i.snag.gy/vpLj9.jpg "Token")
 
-You *MUST* send the token as a header in each request (except the j`avascript_loader` endpoint).  Every API call must have the following header in the request:
+You *MUST* send the token as a header in each request (except the `javascript_loader` endpoint).  Every API call must have the following header in the request:
 
 Token: \<your token here\>
 

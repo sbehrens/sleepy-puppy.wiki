@@ -23,6 +23,38 @@ When writing your own JavaScripts, the following Jinja2 templates are supported 
 
 If you would like to use the generic collector endpoint (described below) to log arbitrary client side data, take a look at the `Generic Collector: IP Address` example included with Sleepy Puppy.   
 
+##Assessment
+An assessment is a logical way to organize your workflows around XSS testing.  Assessments are uniquely associated with payloads to allow you to receive email notifications when Payloads execute as well as associate your capture data.  
+
+Assessments can also be configured to log access requests to any Payload even if it doesn't fire, which may be useful if you are running into namespace conflicts or problems with executing JavaScripts on certain applications.  
+
+###Assessment View
+The assessment view will display all of the assessment information including a list of payloads with counts on associated captures, generic collectors, or access log requests. 
+
+![](http://i.imgur.com/mFngZNv.png)
+
+Payloads for each assessment are listed in the table below the assessments.  Each payload has a count of captures, generic collectors, and access log requests.  You can click the counts to view those findings.  
+
+You can copy the payloads here for use in your assessments.  
+
+Lets discuss the unique options of assessments:
+
+####Snooze
+The `Snooze` boolean will stop captures for this assessment.  This may be useful if you have injected in an application that is getting a ton of traffic and you would like to stop notifications and/or data collection.  
+
+####Run Once
+The `Run Once` boolean will only run once for each associated assessment's payloads.  This may be useful for a site where you only want to demonstrate cross-site scripting but not collect a bunch of information on users that trigger the XSS execution.  
+
+If a payload has already executed and this option wasn't enabled, it will not fire if it is then enabled.  This functionality works by checking the database and will not execute any JavaScripts if it finds 1 or more captures associated with the payload and assessment.  
+
+####Access Log
+If your assessment has access log enabled, any payloads associated with that assessment will log a record in the access log if a browser makes a get request that includes that payload identifier.
+
+###Create or Edit an Assessment
+Simply specify the assessment name and if you would like to enable the Access Log.
+
+![](http://i.imgur.com/koHkMSC.png)
+
 ## Payloads
 Payloads are where you specify the injection strings that will be used to load JavaScript(s). You provide an XSS String as well as a placeholder where the application will automatically inject the JavaScript(s) configured for that payload.  By default, all payloads are configured to use the default JavaScript, which collects metadata and a screenshot where the payload executes.
 
@@ -113,18 +145,7 @@ There are two users in this example that will receive notifications when a captu
 
 Simply specify your email address and what assessments (if any) you would like to receive notifications for.  
 
-##Assessment
-An assessment is a logical way to organize your workflows around XSS testing.  Assessments can be associated with payloads to allow you to receive email notifications when Payloads execute.  Assessments can also be configured to log access requests to any Payload even if it doesn't fire, which may be useful if you are running into namespace conflicts or problems with executing JavaScripts on certain applications.
 
-###Assessment View
-The assessment view will display the name of the assessment as well if Access Log is enabled. 
-
-![](http://i.imgur.com/mFngZNv.png)
-
-###Create or Edit an Assessment
-Simply specify the Assessment name and if you would like to enable the Access Log.
-
-![](http://i.imgur.com/koHkMSC.png)
 
 ##Admin
 

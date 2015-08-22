@@ -1,8 +1,8 @@
 #Models
-This section describes the models within Sleepy Puppy and how they interact together.  For an end-to-end example on using Sleepy Puppy, see the Tutorial section.
+This section describes the models within Sleepy Puppy and how they interact together.  For an end-to-end example on using Sleepy Puppy, see the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tutorial) section.
 
 ## Javascript
-Javascript model allows you to define the JavaScript that will be executed when a Payload is triggered in a browser.  Sleepy Puppy ships with a few different JavaScripts demonstrating the flexibility of the tool.  The Default Javascript collects metadata including URL, Referrer, User Agent, DOM, Cookies, and generates a screenshot where the Payload executed.  
+Javascript model allows you to define the JavaScript(s) that will be executed when a payload is triggered in a browser.  Sleepy Puppy ships with a few different JavaScripts demonstrating the flexibility of the tool.  The default Javascript collects metadata including URL, referrer, user agent, DOM, cookies, associated payload/assessment, and generates a screenshot where the payload executed.  
 
 ## Javascript View
 The default view just shows the name and description of each JavaScript.  To actually view the source, click the edit button.
@@ -18,29 +18,30 @@ When writing your own JavaScripts, the following Jinja2 templates are supported 
 
 * `{{callback_protocol}}` - Will insert the correct schema
 * `{{hostname}}` - Hostname of the running server for callbacks
-* `{{payload}}` - Payload identifier to associate the Capture or Collection with. 
+* `{{payload}}` - Payload identifier to associate the capture or generic collector with. 
+* `{{assessment}}` - Assessment identifier to map the capture or generic collector with the assessment. 
 
-If you would like to use the Generic Collector endpoint (described below), take a look at the `Generic Collector: IP Address` example included with Sleepy Puppy.   
+If you would like to use the generic collector endpoint (described below) to log arbitrary client side data, take a look at the `Generic Collector: IP Address` example included with Sleepy Puppy.   
 
 ## Payloads
-Payloads are where you specify what and how you are testing the application. You provide some simple metadata as well as a placeholder where the application will automatically inject the JavaScript(s) configured for that payload.  By default, all Payloads are configured to use the Default JavaScript, which collects metadata and a screenshot where the Payload executes.
+Payloads are where you specify the injection strings that will be used to load JavaScript(s). You provide an XSS String as well as a placeholder where the application will automatically inject the JavaScript(s) configured for that payload.  By default, all payloads are configured to use the default JavaScript, which collects metadata and a screenshot where the payload executes.
 
-###Payloads View
+All payloads are accessible for every assessment you create.  The assessment view takes care of formatting the Payload strings by replacing the template placeholder with the correct callback identifiers.  
 
-![Payload View](http://i.imgur.com/5my7wHi.png)
+###Payload View
 
-The Payload view is a collection of all of the Paylods you have created for testing blind cross-site scripting. Payloads that have Captures will have a "Yes" in the Captured column.
+![Payload View](http://i.imgur.com/Oo9noRl.png)
 
-You will notice the Snooze and Run Once icons in the Payload view.  If a Payload is "Snoozed", it will not execute any JavaScript if the Payload is executed.  If a Payload is set to "Run Once", the Payload will only execute JavaScript one time before disabling JavaScript execution.  
+The payload view is a collection of all of the payloads you can leverage for testing.
 
 ###Creating Payloads
 
 ![Payload](http://i.imgur.com/glwtsyc.png)
 
-Payloads are the actual strings you will inject in applications to load JavaScripts to facilitate a capture.  Let's walk through each configuration option for Payloads:
+Payloads are the actual strings you will inject in applications to load JavaScripts to facilitate a capture.  Let's walk through each configuration option for payloads:
 
 ####Javascripts
-A number of Javascripts ship with Sleepy Puppy.  Here you can 'chain' JavaScripts together, where they will execute in order.  It should be noted that JavaScripts with Asynchronous calls may execute at different times than the order which they are evaluated.  You may define your own custom JavaScripts as well.  If you are curious on logging arbitrary data, take a look at the source code for the "Generic Collector: IP Address" JavaScript.
+A number of Javascripts ship with Sleepy Puppy.  Here you can 'chain' JavaScripts together, where they will execute in order.  It should be noted that JavaScripts with asynchronous calls may execute at different times than the order which they are evaluated.  You may define your own custom JavaScripts as well.  If you are curious on logging arbitrary data, take a look at the source code for the "Generic Collector: IP Address" JavaScript.
 
 ####Payload
 Sleepy puppy provides a few basic XSS Payloads you can use for testing.  They are enumerated below:
@@ -57,27 +58,6 @@ Sleepy puppy provides a few basic XSS Payloads you can use for testing.  They ar
 
 When creating Payloads, provide the Payload string. Use the $1 placeholder for the payload so Sleepy Puppy can automatically inject a Payload identifier and the JavaScript loader. 
 
-Next, copy the Payload from the Payload View and inject it in the application you are testing.  
-
-####URL 
-_optional_
-URL can be a useful way to keep track of where you are testing the Payload.  Depending on your use case you may find tracking to be easier by simply creating an Assessment for a group of Payloads but Sleepy Puppy provides you some flexibility on approach.  
-
-####Method
-_optional_
-You can also specify the HTTP method of the URL you are testing.  
-
-####Parameter
-_optional_
-An optional field to specify what parameter this payload was tested in.
-
-####Snooze
-The `Snooze` Boolean will stop captures for this Payload.  This may be useful if you have injected in an application that is getting a ton of traffic and you would like to stop notifications and/or data collection.  
-
-####Run Once
-The `Run Once` Boolean will only run once for the triggered Payload.  This may be useful for a site where you only want to demonstrate cross-site scripting but not collect a bunch of informations on users that trigger the XSS execution.  
-
-If a Payload has already executed and this option wasn't enabled, it will not fire if it is then enabled.  This functionality works by checking the Database and will not execute any JavaScripts if it finds 1 or more Captures associated with the Payload.  
 
 ####Assessments
 Here you can configure N number of assessments to organize your workflows as well as subscribe to email notifications when a Payload fires.  
@@ -91,7 +71,7 @@ After Sleepy Puppy collects a Capture, you can view a table containing the Captu
 
 You can examine the captured cookies by clicking "View Cookies":
 
-![Cookie View](http://i.imgur.com/6SRqsHB.png"Cookie View")
+![Cookie View](http://i.imgur.com/6SRqsHB.png "Cookie View")
 
 As well as the DOM, which also hightlights where in the code your payload was executed:
 

@@ -20,7 +20,6 @@ Here is an example for creating a new Assessment:
 
     {"name": "My eComm Assessment"}
     
-
 ##Assessment API##
 
 **API Calls**
@@ -39,11 +38,27 @@ Here is an example for creating a new Assessment:
 | --------- | ---- | -------- | ----------- |
 | id | integer | True (For PUT/GET/DELETE| id field for PUT/GET/DELETE requests|
 | name | string | True | The application or assessment identifier | 
-
+| snooze | boolean | False | Stop captures and/or generic collector for this assessment | 
+| run_once | boolean | False | Collect a capture and/or generic collector for each payload only once for this assessment | 
+| access_log_enabled | False | True | Record access log requests for any payload accessed for this assessment | 
 Here is an example to create a new Assessment using curl:
 
 ```bash
 curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X POST -d '{"name": "eCommerce API Review"}' https://127.0.0.1:443/api/assessments
+```
+
+##Javascript Loader##
+
+**API Calls**
+
+| HTTP Method | URI | ACTION | 
+| ----------- | --- | ------ |
+| GET | http://[hostname]/api/javascript_loader/<id> | Retrieve an ordered list of JavaScripts associated with a Payload |
+
+Here is an example to retrieve a list of JavaScripts for a Payload using curl:
+
+```bash
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript_loader/1
 ```
 
 ##Javascript API##
@@ -64,7 +79,7 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 | --------- | ---- | -------- | ----------- |
 | id | integer | True (For PUT/GET/DELETE| id field for PUT/GET/DELETE requests|
 | name | string | True | The name of the JavaScript| 
-| code | string | False | The JavaScript code | 
+| code | string | False | The JavaScript code (ensure you have newline/carriage returns where appropriate) | 
 | notes | string | False | Notes on the JavaScript | 
 
 Here is an example to retrieve a specific JavaScript using curl:
@@ -73,21 +88,22 @@ Here is an example to retrieve a specific JavaScript using curl:
 curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript/1
 ```
 
-##Javascript Loader##
+##Assessment Payloads##
 
 **API Calls**
 
 | HTTP Method | URI | ACTION | 
 | ----------- | --- | ------ |
-| GET | http://[hostname]/api/javascript_loader/<id> | Retrieve an ordered list of JavaScripts associated with a Payload |
+| GET | http://[hostname]/api/assessment_payloads/<assessment> | Retrieve an ordered list of JavaScripts for a Payload |
 
 Here is an example to retrieve a list of JavaScripts for a Payload using curl:
 
 ```bash
-curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript_loader/1
+curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb5c2d0ebe58999a984bf0bcf8197f56f84f0c878cfd37c76c0339b12" -X GET https://127.0.0.1:443/api/javascript_loader/1?a=2
 ```
 
 ##Payload API##
+Currently the payload API does not support adding or changing JavaScripts.  If you create a payload through the API, the default JavaScript will be used.  
 
 **API Calls**
 
@@ -104,14 +120,8 @@ curl -v -H "Content-Type: application/json" -H "Token: 7bf26bd2a9782a3a3422b6abb
 | Parameter | Type | Required | Description | 
 | --------- | ---- | -------- | ----------- |
 | id | integer | True (For PUT/GET/DELETE| id field for PUT/GET/DELETE requests|
-| assessment | string | True | The application or assessment identifier | 
-| payload | string | True | The injection string.  Can also use $1 as plaeholder for payload | 
-| method | string | False | The request method (GET/POST/PUT/DELETE) | 
-| url | string | False | The URL you are testing | 
-| parameter | string | False | The parameter you are testing |
+| payload | string | True | The injection string.  Can also use $1 as placeholder for payload | 
 | notes | string | False | Notes on the payload | 
-| snooze | boolean | False | If snooze is enabled, no JavaScripts will be expected for this Payload | 
-| run_once | boolean | False | If run_once is enabled, the Payload will only execute JavaScripts one time | 
 
 Here is an example to retrieve a specific payload using curl:
 
@@ -124,12 +134,8 @@ Here is an example JSON body you can send to generate a new payload:
 **POST Request**
 
     {
-        "assessment": "Example",
         "payload": "<script src=$1></script>",
-        "method": "GET",
-        "parameter": "UID",
-        "notes": "",
-        "url": "http://www.foo.com/what.php?UID=2343"
+        "notes": "somenotes"
     }
     
 **POST Response**
@@ -140,13 +146,12 @@ Here is an example JSON body you can send to generate a new payload:
     Date: Tue, 04 Feb 2014 00:30:14 GMT
     
     {
-        "assessment": "Example", 
-        "id": 2, 
-        "method": "GET", 
-        "notes": "", 
-        "parameter": "UID", 
-        "payload": "<script src=\"//127.0.0.1:443/x?u=None\"></script>",
-        "url": "http://www.foo.com/what.php?UID=2343"
+         "id": 3, 
+        "javascripts": [
+            "Default"
+        ], 
+        "notes": "somenotes", 
+        "payload": "<script src=$1></script>"
     }
 
        

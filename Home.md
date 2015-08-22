@@ -1,13 +1,7 @@
 Sleepy Puppy
 ============
-                                __
-         ,                    ," x`--o
-        ((                   (  | __,'
-         \\~----------------' \_;/
-    hjw  (   alert('yawn')      /
-         /) ._______________.  )
-        (( (               (( (
-         ``-'               ``-'
+
+![](http://i.imgur.com/cngjSzb.jpg)
 
 #Overview#
 ##What is Sleepy Puppy?##

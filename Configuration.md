@@ -69,12 +69,7 @@ Sleepy Puppy uses SQLAlchmey for object relational mapping.  The Database URI ca
 
 ```python
 # Database setup
-SQLALCHEMY_DATABASE_URI = os.getenv('sleepypuppy_db', 'sqlite:////tmp/sketchy-db.db')
-```
-
-```python
-# Database setup
-SQLALCHEMY_DATABASE_URI = os.getenv('sketchy_db', 'sqlite:////tmp/sketchy-db.db')
+SQLALCHEMY_DATABASE_URI = os.getenv('sleepypuppy_db', 'sqlite:////tmp/sleepypuppy-db.db')
 ```
 
 The `config-default.py` file is currently set to use SQLite as the DBMS.  I suggest you use a more robust database management system, such as MySQL.  

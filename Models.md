@@ -138,14 +138,12 @@ The User model allows you to specify email notifications for specific assessment
 ###User View###
 ![User View](http://i.snag.gy/mG4wQ.jpg "User View")
 
-There are two users in this example that will receive notifications when a capture or generic collector is received for a particular assessment(s).
+There are two users in this example that will receive notifications when a capture, generic collector, or optional access log request is received for a particular assessment(s).
 
 ###Create User###
 ![Create User](http://i.snag.gy/1q38H.jpg "Create User")
 
 Simply specify your email address and what assessments (if any) you would like to receive notifications for.  
-
-
 
 ##Admin
 

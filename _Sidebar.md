@@ -21,7 +21,7 @@
   * [[Access Log|models#access-log]]
   * [[Users|models#users]]
   * [[Assessment|models#assessment]]
-  * [[Admin|models#admin]]
+  * [[Administrator|models#administrator]]
 * [[Loader.js|Loader.js]]
 * [[Writing Your Own PuppyScripts|Writing-Your-Own-PuppyScripts]]
 * [[Manage Sleepy Puppy|Manage-Sleepy-Puppy]]

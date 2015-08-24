@@ -5,7 +5,7 @@ Loader.js makes a request to the API endpoint `puppyscript_loader/{{payload}}` t
 
 The Loader.js file is included below
 
-```puppyscript
+```javascript
 console.log("Sleepy Puppy is a Cross-site Scripting Payload Management Framework")
 console.log("Sleepy Puppy PuppyScripts will execute in the order they were configured, but may finish execution at different times depending on if the PuppyScripts are asyncronous.")
 console.log("More information on Sleepy Puppy can be found here: https://github.com/Netflix/sleepy-puppy")

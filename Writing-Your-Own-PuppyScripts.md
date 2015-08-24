@@ -4,7 +4,7 @@ The default PuppyScript and the other examples that ship with Sleepy Puppy shoul
 For reference, lets step through one of the PuppyScripts: Default without Screenshot.  We will use this one because it is very straightforward.
 
 ##Default Without Screenshot
-```puppyscript
+```javascript
 function capture(){
           var user_agent = navigator.userAgent;
           var uri = document.URL;

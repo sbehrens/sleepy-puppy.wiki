@@ -2,7 +2,7 @@
 This section describes the models within Sleepy Puppy and how they interact together.  For an end-to-end example on using Sleepy Puppy, see the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tutorial) section.
 
 ## Puppyscript
-Puppyscript model allows you to define the PuppyScript(s) that will be executed when a payload is triggered in a browser.  Sleepy Puppy ships with a few different PuppyScripts demonstrating the flexibility of the tool.  The default Puppyscript collects metadata including URL, referrer, user agent, DOM, cookies, associated payload/assessment, and generates a screenshot where the payload executed.
+Puppyscript model allows you to define the PuppyScript(s) that will be executed when a payload is triggered in a browser.  Sleepy Puppy ships with a few different PuppyScripts (in the form of JavaScript functions) demonstrating the flexibility of the tool.  The default Puppyscript collects metadata including URL, referrer, user agent, DOM, cookies, associated payload/assessment, and generates a screenshot where the payload executed.
 
 ## Puppyscript View
 The default view just shows the name and description of each PuppyScript.  To actually view the source, click the edit button.

@@ -21,7 +21,7 @@ When writing your own PuppyScripts, the following Jinja2 templates are supported
 * `{{payload}}` - Payload identifier to associate the capture or generic collector with.
 * `{{assessment}}` - Assessment identifier to map the capture or generic collector with the assessment.
 
-If you would like to use the generic collector endpoint (described below) to log arbitrary client side data, take a look at the `Generic Collector: IP Address` example included with Sleepy Puppy.
+If you would like to use the generic collector endpoint (described below) to log arbitrary client side data, take a look at [Writing Your Own PuppyScripts](https://github.com/sbehrens/sleepy-puppy/wiki/Writing-Your-Own-PuppyScripts).
 
 ##Assessment
 An assessment is a logical way to organize your workflows around XSS testing.  Assessments are uniquely associated with payloads to allow you to receive email notifications when Payloads execute as well as associate your capture data.

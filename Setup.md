@@ -7,7 +7,7 @@ Sleepy Puppy uses:
 * git
 
 ##Test Setup##
-This test install section will get you setup quickly in a non-production environment.  
+This test install section will get you setup quickly in a non-production environment.
 
 ###Grab the repo
 
@@ -25,7 +25,7 @@ This test install section will get you setup quickly in a non-production environ
 
     python manage.py setup_sleepy_puppy
 
-This will initialize the database, populate the database with example Payloads, JavaScripts, and an Assessment you can use.  It will also create a default user account 'admin' where you must specify the password.
+This will initialize the database, populate the database with example Payloads, PuppyScripts, and an Assessment you can use.  It will also create a default user account 'admin' where you must specify the password.
 
 If you want to run each of these steps manually you can run:
 
@@ -54,12 +54,12 @@ Take a look at the [Tutorial](https://github.com/sbehrens/sleepy-puppy/wiki/Tuto
 ##Production Setup#
 The following optional steps can be performed to configure Sleepy Puppy for a more production deployment.
 
-The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.  
+The production setup includes Nginx, Gunicorn, and SSL configuration.  Gunicorn should have been installed when you ran the `setup.py` file.  The following steps assume you are running an Ubuntu system.  You will want to use a certificate that has been signed by a trusted certificate authority.
 
 ## SSL Certificates
 We use the CDN notation when generating xss payloads (// vs http://) to save space. CDN notation resolves to the current scheme, so if you are injecting into a page hosted over ssl, the callbacks will have to be on a web server that supports ssl.
 
-Sleepy Puppy will not work with self-signed certificates, as browsers will not load content from self-signed certs.  
+Sleepy Puppy will not work with self-signed certificates, as browsers will not load content from self-signed certs.
 
 Once you have generated a trusted certificate pair, run the following commands to place the pub/priv keys in the appropriate directories:
 

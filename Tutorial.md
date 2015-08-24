@@ -42,7 +42,7 @@ For most use cases, no customization of PuppyScripts is required.  All payloads 
 ## Create Your Assessment
 Let's start by creating a new assessment. An assessment helps keep your work organized, provides you with distinct payloads to use during the course of your assessment as well as limit the scope of email notifications when one of your payloads fire.
 
-![](http://i.imgur.com/gMoiT51.png)
+![](http://i.imgur.com/hXJUAOv.png)
 
 We will create an assessment titled "XSS Game", which will include [The XSS Challenge](http://xss-quiz.int21h.jp/) web application.
 
@@ -51,17 +51,17 @@ Let's add your user account to this assessment to receive email notifications.  
 
 Navigate to the User table, click edit on your username, and add the assessment to your account.
 
-![](http://i.imgur.com/z46k5FR.png)
+![](http://i.imgur.com/4dAnQe6.png)
 
 ## Examine an Existing Payload
 Sleepy Puppy ships with a number of useful payloads.  If we navigate to the Payload tab, we can view, modify, and create new payloads.  When creating new payloads, simply use the $1 placeholder to let Sleepy Puppy know where it should inject the script url.  You can also set up which PuppyScript to load with each Payload and you can chain as many PuppyScripts together as you like.
 
-![](http://i.imgur.com/yND7e07.png)
+![](http://i.imgur.com/KQBSUK6.png)
 
 ## Assessment Payloads
 Let's navigate back over to our XSS Game assessment by clicking the Assessment tab.  Here we see our assessment names, as well as a table of payloads for each assessment.  Each payload has an associated count for captures, generic collectors, and access log requests which hyperlink to the appropriate data.  You can switch assessments by clicking them.
 
-![](http://i.imgur.com/CjdmNPA.png)
+![](http://i.imgur.com/GomPMxF.png)
 
 Let's copy the first payload for our assessment.
 

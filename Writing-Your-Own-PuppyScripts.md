@@ -47,7 +47,7 @@ The generic collector provides a way for you to record this data in text format.
 ##Generic Collector: IP Address
 This example script uses Ajax to another web service to determine the user's IP address.  Although pretty impractical, this does demonstrate how you can leverage this endpoint for collecting arbitrary data.
 
-```puppyscript
+```javascript
 function capture() {
     var puppyscript_name = "Generic Collector: IP Address"
     var uri = document.URL;

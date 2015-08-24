@@ -7,12 +7,12 @@ Puppyscript model allows you to define the PuppyScript(s) that will be executed 
 ## Puppyscript View
 The default view just shows the name and description of each PuppyScript.  To actually view the source, click the edit button.
 
-![](http://i.imgur.com/T3Q3mgC.png)
+![](http://i.imgur.com/7GtYJFw.png)
 
 ## Editing and Creating PuppyScripts
 The editor provides syntax highlighting to make it easier to work on integrating your own PuppyScripts into Sleepy Puppy.
 
-![](http://i.imgur.com/jQN0R7u.png)
+![](http://i.imgur.com/peIm7vH.png)
 
 When writing your own PuppyScripts, the following Jinja2 templates are supported and will automatically be filled in by Sleepy Puppy:
 
@@ -31,7 +31,7 @@ Assessments can also be configured to log access requests to any Payload even if
 ###Assessment View
 The assessment view will display all of the assessment information including a list of payloads with counts on associated captures, generic collectors, or access log requests.
 
-![](http://i.imgur.com/mFngZNv.png)
+![](http://i.imgur.com/Nf84whh.png)
 
 Payloads for each assessment are listed in the table below the assessments.  Each payload has a count of captures, generic collectors, and access log requests.  You can click the counts to view those findings.
 
@@ -51,9 +51,9 @@ If a payload has already executed and this option wasn't enabled, it will not fi
 If your assessment has access log enabled, any payloads associated with that assessment will log a record in the access log if a browser makes a get request that includes that payload identifier.
 
 ###Create or Edit an Assessment
-Simply specify the assessment name and if you would like to enable the Access Log.
+Simply specify the assessment name and if you would like to enable any of the options described above.
 
-![](http://i.imgur.com/koHkMSC.png)
+![](http://i.imgur.com/Nf84whh.png)
 
 ## Payloads
 Payloads are where you specify the injection strings that will be used to load PuppyScript(s). You provide an XSS String as well as a placeholder where the application will automatically inject the PuppyScript(s) configured for that payload.  By default, all payloads are configured to use the default PuppyScript, which collects metadata and a screenshot where the payload executes.
@@ -62,18 +62,18 @@ All payloads are accessible for every assessment you create.  The assessment vie
 
 ###Payload View
 
-![Payload View](http://i.imgur.com/Oo9noRl.png)
+![Payload View](http://i.imgur.com/URxYGmz.png)
 
 The payload view is a collection of all of the payloads you can leverage for testing.
 
 ###Creating Payloads
 
-![Payload](http://i.imgur.com/glwtsyc.png)
+![Payload](http://i.imgur.com/3dbkMUi.png)
 
 Payloads are the actual strings you will inject in applications to load PuppyScripts to facilitate a capture.  Let's walk through each configuration option for payloads:
 
 ####Puppyscripts
-A number of Puppyscripts ship with Sleepy Puppy.  Here you can 'chain' PuppyScripts together, where they will execute in order.  It should be noted that PuppyScripts with asynchronous calls may execute at different times than the order which they are evaluated.  You may define your own custom PuppyScripts as well.  If you are curious on logging arbitrary data, take a look at the source code for the "Generic Collector: IP Address" PuppyScript.
+A number of Puppyscripts ship with Sleepy Puppy.  Here you can 'chain' PuppyScripts together, where they will execute in order.  It should be noted that PuppyScripts with asynchronous calls may execute at different times than the order which they are evaluated.  You may define your own custom PuppyScripts as well.  If you are curious on logging arbitrary data, take a look at [Writing Your Own PuppyScripts](https://github.com/sbehrens/sleepy-puppy/wiki/Writing-Your-Own-PuppyScripts).
 
 ####Payload
 Sleepy puppy provides a few basic XSS payloads you can use for testing.  They are enumerated below:
@@ -130,29 +130,29 @@ The access log provides an alternative way to potentially flag an injection issu
 ###Access Log View
 The access log will provide you with the date the request was made, which assessment was associated with the request, referer (if included), user agent, and IP address.
 
-![](http://i.imgur.com/S9WES5r.png)
+![](http://i.imgur.com/dBUnTDi.png)
 
 ##Users##
 The User model allows you to specify email notifications for specific assessments.  A user can subscribe to notifications for multiple assessments.
 
 ###User View###
-![User View](http://i.snag.gy/mG4wQ.jpg "User View")
+![User View](http://i.imgur.com/iXGIJxO.png "User View")
 
 There are two users in this example that will receive notifications when a capture, generic collector, or optional access log request is received for a particular assessment(s).
 
 ###Create User###
-![Create User](http://i.snag.gy/1q38H.jpg "Create User")
+![Create User](http://i.imgur.com/vgzzzJY.png "Create User")
 
 Simply specify your email address and what assessments (if any) you would like to receive notifications for.
 
-##Admin
+##Administrator
 
-Admin is where you can setup how user access to sleepy puppy. All users who are a member of the Admin model have the same permissions.
+Administrator is where you can setup how user access to sleepy puppy. All users who are a member of the Administrator model have the same permissions.
 
-### Admin View
-The Admin view lists the members who have access to sleepy puppy. In addition, an API key is generated that must be used to access the API.
+### Administrator View
+The Administrator view lists the members who have access to sleepy puppy. In addition, an API key is generated that must be used to access the API.
 
-![Admin View](http://i.snag.gy/vBtoN.jpg)
+![Admin View](http://i.imgur.com/q9T89B5.png)
 
 ### Create an Admin Account
 
@@ -160,6 +160,6 @@ There are two ways to create an admin account. The first is via command line:
 
 `python manage.py create_login foo`
 
-The second is via the Admin page (once you are authenticated):
+The second is via the Administrator page (once you are authenticated):
 
-![new admin](http://i.snag.gy/t7cvX.jpg)
+![new admin](http://i.imgur.com/TW9IQfQ.png)
